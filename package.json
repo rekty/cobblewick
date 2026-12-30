@@ -1,0 +1,9 @@
+{
+    "name": "cobblewick",
+    "private": true,
+    "type": "module",
+    "description": "Make a rule for a small fictional town and watch its AI residents live with it. Built for Pollinations quest #24033.",
+    "scripts": {
+        "test": "node --test"
+    }
+}

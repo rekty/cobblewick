@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Cobblewick — make a rule, watch a small town live with it</title>
+        <meta
+            name="description"
+            content="Post a rule for a small fictional town and watch four AI residents live with it, day by day. Some rules work. Some have side effects nobody expected."
+        />
+        <link rel="stylesheet" href="style.css" />
+        <script
+            src="https://cdn.jsdelivr.net/npm/@pollinations/ui@0.1.0-alpha.20/dist/connect.js"
+            defer
+        ></script>
+    </head>
+    <body>
+        <header class="top">
+            <div class="top-inner">
+                <a class="brand" href="./">Cobble<span>wick</span></a>
+                <polli-connect
+                    budget="5"
+                    expiry="7"
+                    models="text"
+                    permissions="profile,usage"
+                    label="Sign in with Pollinations"
+                ></polli-connect>
+            </div>
+        </header>
+
+        <main class="shell">
+            <section class="hero">
+                <p class="eyebrow">A tiny hill town · four residents · your rules</p>
+                <h1>Make a rule. Watch Cobblewick live with it.</h1>
+                <p class="lede">
+                    You are the town's new Rulekeeper. Write one rule, then let a day pass.
+                    Maren, Odo, Pell and Sable react in their own way. Some rules work. Some
+                    have side effects nobody expected. You can repeal a rule or post a new
+                    one at any time.
+                </p>
+            </section>
+
+            <div id="banner" class="banner" hidden></div>
+
+            <div class="layout">
+                <section class="card play" aria-label="Town">
+                    <div class="play-head">
+                        <div>
+                            <p class="round-tag" id="day-tag">Day 1 of 5</p>
+                            <p class="round-date" id="day-sub">Post a rule to begin.</p>
+                        </div>
+                        <div class="mood-chip" aria-live="polite">
+                            <span class="mood-label">Town mood</span>
+                            <strong id="mood-number">—</strong>
+                        </div>
+                    </div>
+
+                    <div class="mood-bar" aria-hidden="true"><span id="mood-fill"></span></div>
+
+                    <section class="rules-box" aria-label="Active rules">
+                        <div class="rules-head">
+                            <h2>Rule book</h2>
+                            <span class="rule-count" id="rule-count">0 of 2 active</span>
+                        </div>
+                        <ol id="rule-list" class="rule-list"></ol>
+                        <p id="rule-empty" class="note">
+                            No rules yet. Post one below, or pick a suggestion.
+                        </p>
+
+                        <form id="rule-form" novalidate>
+                            <label for="rule-input">Write a rule for Cobblewick</label>
+                            <div class="rule-row">
+                                <input
+                                    id="rule-input"
+                                    name="rule"
+                                    type="text"
+                                    maxlength="100"
+                                    autocomplete="off"
+                                    placeholder="e.g. Every shop closes on rainy afternoons."
+                                />
+                                <button id="post-rule" class="primary" type="submit">
+                                    Post rule
+                                </button>
+                            </div>
+                            <p class="note" id="rule-note">
+                                Up to two rules at once. A third rule replaces the oldest one.
+                            </p>
+                            <div class="chips" id="chips" aria-label="Rule suggestions"></div>
+                        </form>
+                    </section>
+
+                    <div class="row">
+                        <button id="live-day" class="primary big" type="button">
+                            Live the next day
+                        </button>
+                        <span class="note" id="live-note"></span>
+                    </div>
+
+                    <div id="report" class="report" hidden>
+                        <div class="report-top">
+                            <p class="report-day" id="report-day"></p>
+                            <h2 class="report-headline" id="report-headline"></h2>
+                        </div>
+                        <div class="residents" id="report-residents"></div>
+                        <div class="side-effect" id="side-effect-box">
+                            <span class="side-label">Nobody expected this</span>
+                            <p id="side-effect"></p>
+                        </div>
+                    </div>
+
+                    <div id="diary" class="diary" hidden>
+                        <h3>Days so far</h3>
+                        <ol id="diary-list" class="diary-list"></ol>
+                    </div>
+
+                    <div id="summary" class="summary" hidden>
+                        <p class="summary-eyebrow">Five days are over</p>
+                        <p class="summary-total">
+                            <strong id="summary-mood">0</strong>
+                            <span>of 100 average town mood</span>
+                        </p>
+                        <p class="summary-title" id="summary-title"></p>
+                        <p class="note" id="summary-note"></p>
+                        <div class="row">
+                            <button id="copy" class="primary small" type="button">
+                                Copy town record
+                            </button>
+                            <button id="new-town" class="ghost small" type="button">
+                                Start a new town
+                            </button>
+                        </div>
+                        <p id="copy-note" class="note" role="status"></p>
+                    </div>
+
+                    <div id="status" class="status" role="status"></div>
+                </section>
+
+                <aside class="card board" aria-label="The town">
+                    <h2>The people of Cobblewick</h2>
+                    <ul id="roster" class="roster"></ul>
+
+                    <h3>How it works</h3>
+                    <ul class="rules">
+                        <li>Post <b>one or two rules</b> for the town.</li>
+                        <li>
+                            Each day is one call to a Pollinations text model. It narrates what
+                            each resident did and why.
+                        </li>
+                        <li>
+                            After each day the model reports a <b>town mood</b> from 0 to 100.
+                            The average over five days is your ending.
+                        </li>
+                        <li>
+                            A third rule replaces the oldest one. You can repeal a rule before
+                            the next day starts.
+                        </li>
+                        <li>
+                            The residents and the narrator are a model, not live players. There
+                            is no server and no account storage.
+                        </li>
+                    </ul>
+
+                    <div class="row">
+                        <button id="example-btn" class="ghost small" type="button">
+                            See a recorded example
+                        </button>
+                    </div>
+                    <p class="footnote">
+                        Narrator model: <code>openai/gpt-5.4-nano</code> (free, quest credit).
+                        Paid by your own Pollen balance through Pollinations Connect. Nothing is
+                        stored.
+                    </p>
+                </aside>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <span>One rule. Four neighbors. Five days.</span>
+            <a href="https://pollinations.ai/?ref=cobblewick">Built with Pollinations</a>
+            <a href="https://github.com/pollinations/pollinations/issues/24033">Quest #24033</a>
+            <a href="https://github.com/rekty/cobblewick">Source</a>
+        </footer>
+
+        <script type="module" src="app.js"></script>
+    </body>
+</html>
